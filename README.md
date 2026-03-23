@@ -128,6 +128,12 @@ git_workflow
 `models/repo.py`: Repository model class
 
 ---
+## fichier .bat (commande manuel lancement)
+
+---
+@echo off
+wsl -e bash -c "cd "votre repertoire"/git_workflow && source .venv/bin/activate && python main.py; exec bash
+---
 
 **Note:** This tool utilizes the following languages: JSON, Markdown, Python, and YAML.
 
