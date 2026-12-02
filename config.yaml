@@ -18,6 +18,7 @@ scan:
     - ".git"
     - "hf_space"          # ← Ajouter
     - "huggingface"       # ← Ajouter
+    - "1-Jarvis"          # Dépôt cortex (assistant personnel) : jamais d'enregistrement ni de poussée automatiques
 
 tracking:
   auto_add_new_repos: false
