@@ -190,6 +190,7 @@ class GitOperations:
             "staged": False,
             "committed": False,
             "pushed": False,
+            "push_skipped": False,
             "commit_message": None,
             "error": None
         }
@@ -222,7 +223,12 @@ class GitOperations:
                 return result
             result["committed"] = True
             
-            # Étape 5: Push
+            # Étape 5: Push, seulement si le réglage git.auto_push l'autorise
+            if not self.auto_push:
+                logger.info(f"Push non fait (auto_push désactivé): {repo_info.name}")
+                result["push_skipped"] = True
+                return result
+            
             if not repo_info.has_remote:
                 logger.warning(f"Pas de remote configuré: {repo_info.name}")
                 result["error"] = "Pas de remote"

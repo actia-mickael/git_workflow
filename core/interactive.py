@@ -263,6 +263,8 @@ class InteractiveUI:
         
         if result.get("pushed"):
             self.print_success("Push effectué")
+        elif result.get("push_skipped"):
+            self.print_info("Push non fait : désactivé par le réglage auto_push")
         elif result.get("error"):
             self.print_error(result["error"])
 

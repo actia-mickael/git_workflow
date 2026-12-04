@@ -120,12 +120,16 @@ def main():
         ui.display_new_repos(new_repos)
         
         if auto_mode:
-            # Mode auto : ajouter tous les nouveaux repos
-            selected_new = new_repos
-            for repo_path in selected_new:
-                scanner.add_to_tracking(repo_path)
-                tracked_repos.append(repo_path)
-                ui.print_success(f"Ajouté (auto): {repo_path.name}")
+            # Mode auto : les nouveaux repos ne sont ajoutés que si tracking.auto_add_new_repos
+            # l'autorise. Sinon ils attendent un passage interactif, sans être ignorés.
+            if config.get("tracking", {}).get("auto_add_new_repos", False):
+                for repo_path in new_repos:
+                    scanner.add_to_tracking(repo_path)
+                    tracked_repos.append(repo_path)
+                    ui.print_success(f"Ajouté (auto): {repo_path.name}")
+            else:
+                for repo_path in new_repos:
+                    ui.print_info(f"En attente d'accord (non ajouté): {repo_path.name}")
         else:
             selected_new = ui.select_new_repos_to_track(new_repos)
             
@@ -248,7 +252,8 @@ def main():
         
         ui.display_operation_result(repo_info.name, result)
         
-        if result.get("pushed"):
+        # Un commit fait alors que le push est désactivé par réglage est un succès.
+        if result.get("pushed") or (result.get("committed") and result.get("push_skipped")):
             success_count += 1
             success_repos.append({
                 "name": repo_info.name,
